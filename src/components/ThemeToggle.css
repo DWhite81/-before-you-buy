@@ -1,0 +1,125 @@
+/* Theme Variables */
+/* Theme Variables */
+:root {
+  --primary-bg: #007bff;
+  --primary-bg-hover: #0056b3;
+  --slider-bg: #ccc;
+  --slider-bg-checked: #444;
+  --button-color: white;
+  --icon-sun-color: #ffdd33;
+  --icon-moon-color: #f1f1f1;
+}
+
+body.dark-theme {
+  --primary-bg: #444;
+  --primary-bg-hover: #555;
+  --slider-bg: #888;
+  --slider-bg-checked: #222;
+  --button-color: white;
+  --icon-sun-color: #f1f1f1;
+  --icon-moon-color: #ffdd33;
+}
+
+/* Container */
+.theme-toggle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+/* Slider Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--slider-bg);
+  transition: background-color 0.4s;
+  border-radius: 34px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--button-color);
+  transition: transform 0.4s, background-color 0.4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Sun & Moon icons */
+.slider .icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  transition: color 0.4s, opacity 0.4s, transform 0.4s;
+}
+
+.slider .sun {
+  left: 6px;
+  color: var(--icon-sun-color);
+}
+
+.slider .moon {
+  right: 6px;
+  color: var(--icon-moon-color);
+  opacity: 0.7;
+}
+
+input:checked + .slider .sun {
+  opacity: 0;
+  transform: translateY(-50%) rotate(20deg);
+}
+
+input:checked + .slider .moon {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-20deg);
+}
+
+input:checked + .slider {
+  background-color: var(--slider-bg-checked);
+}
+
+input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+/* Button Styling */
+.theme-toggle-container button {
+  background-color: var(--primary-bg);
+  color: var(--button-color);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.theme-toggle-container button:hover {
+  background-color: var(--primary-bg-hover);
+  transform: scale(1.05);
+}

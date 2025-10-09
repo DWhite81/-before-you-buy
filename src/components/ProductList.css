@@ -1,0 +1,10 @@
+.product-img {
+  width: 200px; /* fixed width */
+  height: 200px; /* fixed height */
+  object-fit: contain; /* keeps full image inside without distortion */
+  border-radius: 8px;
+  background-color: #f9f9f9; /* fallback for transparent logos */
+  padding: 10px; /* space around image */
+  display: block;
+  margin: 0 auto; /* center inside card */
+}

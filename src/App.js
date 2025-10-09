@@ -1,16 +1,40 @@
-// src/App.jsimport React, { useState, useEffect } from "react";
-// src/App.js
-import React from "react";
-import ProductList from "./components/ProductList";
-import ThemeToggle from "./components/ThemeToggle";
-import "./styles/App.css"; // Assuming you have some global styles
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import CheckoutPage from "./pages/CheckoutPage";
+import CartPage from "./pages/CartPage";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+function App() {
+  const [cartItems, setCartItems] = useState([]);
 
-export default function App() {
+  const addToCart = (item) => setCartItems([...cartItems, item]);
+
+  const removeFromCart = (index) => {
+    const updatedCart = [...cartItems];
+    updatedCart.splice(index, 1);
+    setCartItems(updatedCart);
+  };
+
   return (
     <div>
-      <ThemeToggle />
-      <h1 style={{ textAlign: "center", margin: "20px 0" }}>Shop Items</h1>
-      <ProductList />
+      <Navbar cartItems={cartItems} />
+      <Routes>
+        <Route path="/" element={<HomePage addToCart={addToCart} />} />
+        <Route
+          path="/cart"
+          element={
+            <CartPage cartItems={cartItems} removeFromCart={removeFromCart} />
+          }
+        />
+        <Route
+          path="/checkout"
+          element={<CheckoutPage cartItems={cartItems} />}
+        />
+      </Routes>
+      <Footer />
     </div>
   );
 }
+
+export default App;

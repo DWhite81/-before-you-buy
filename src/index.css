@@ -1,16 +1,28 @@
+/* 🌐 Global Styles */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e4f5);
+  min-height: 100vh;
+  background-attachment: fixed;
+  background-size: cover;
+  color: #222;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
+
+html,
+body {
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* 🪄 Animations */
 @keyframes fadeInBtn {
   from {
     opacity: 0;
@@ -20,24 +32,6 @@ code {
     opacity: 1;
     transform: scale(1);
   }
-}
-
-.close-btn {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: #333;
-  cursor: pointer;
-  opacity: 0; /* Start hidden */
-  animation: fadeInBtn 0.3s ease-in-out forwards;
-  animation-delay: 0.15s; /* Slight delay after modal appears */
-}
-
-.close-btn:hover {
-  color: #ff0000;
 }
 
 @keyframes slideIn {
@@ -50,73 +44,8 @@ code {
     opacity: 1;
   }
 }
-html,
-body {
-  overflow-x: hidden;
-}
 
-.modal-open {
-  overflow: hidden; /* Prevent background scroll when modal is open */
-}
-.modal {
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-}
-
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-.modal {
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  width: 300px;
-  max-width: 90%;
-  animation: slideIn 0.3s ease-in-out;
-}
-.modal-overlay {
-  cursor: pointer;
-}
-html {
-  scrollbar-gutter: stable;
-}
-.product-grid {
-  display: flex;
-  gap: 20px;
-  padding: 20px;
-}
-
-.product-card {
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 8px;
-  text-align: center;
-  background: #fff;
-  transition: transform 0.2s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.modal-overlay {
-  cursor: pointer;
-}
-
-.modal {
-  position: relative;
-  z-index: 10;
-}
+/* ❌ Close Button */
 .close-btn {
   position: absolute;
   top: 8px;
@@ -126,8 +55,139 @@ html {
   font-size: 1.5rem;
   color: #333;
   cursor: pointer;
+  opacity: 0;
+  animation: fadeInBtn 0.3s ease-in-out forwards;
+  animation-delay: 0.15s;
+  transition: color 0.3s ease;
 }
 
 .close-btn:hover {
   color: #ff0000;
+}
+
+/* 💬 Modal Styling */
+.modal-open {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px); /* ✅ Adds elegant blur */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.modal {
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  max-width: 90%;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* 🖼️ Product Grid (Portfolio Gallery) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  ); /* ✅ Responsive */
+  gap: 30px;
+  padding: 40px;
+  justify-items: center;
+  align-items: start;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* 📸 Product Images */
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* 🛍️ Button Styling */
+button,
+.add-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover,
+.add-btn:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* 🔗 Links */
+a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #0056b3;
+}
+
+/* 🧱 Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 📱 Responsive Tweaks */
+@media (max-width: 900px) {
+  .product-card img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card img {
+    height: 180px;
+  }
+  .product-grid {
+    padding: 20px;
+    gap: 20px;
+  }
 }

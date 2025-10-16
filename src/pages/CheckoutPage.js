@@ -1,43 +1,39 @@
-// src/components/CheckoutPage.js
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "./CheckoutPage.css";
 
-function CheckoutPage({ cartItems }) {
-  const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+const CheckoutPage = ({ cartItems, clearCart }) => {
+  const navigate = useNavigate();
+
+  const handlePlaceOrder = () => {
+    // ✅ Pass the current cart items to OrderComplete page
+    navigate("/order-complete", { state: { orderItems: cartItems } });
+
+    // ✅ Clear the cart AFTER navigation (slight delay)
+    setTimeout(() => clearCart(), 100);
+  };
 
   return (
     <div className="checkout-page">
-      <h1 className="checkout-title">Checkout</h1>
+      <h2>Checkout</h2>
 
-      {cartItems.length === 0 ? (
-        <p className="empty-cart">Your cart is empty.</p>
+      {cartItems.length > 0 ? (
+        <ul>
+          {cartItems.map((item, index) => (
+            <li key={index}>
+              {item.name} - ${item.price}
+            </li>
+          ))}
+        </ul>
       ) : (
-        <>
-          <ul className="checkout-list">
-            {cartItems.map((item, index) => (
-              <li key={index} className="checkout-item">
-                <img
-                  src={item.image}
-                  alt={item.brand || item.name}
-                  className="checkout-img"
-                  onError={(e) => {
-                    e.target.src = "https://picsum.photos/80?random=" + index;
-                  }}
-                />
-                <div>
-                  <h4>{item.brand || item.name}</h4>
-                  {item.style && <p>{item.style}</p>}
-                  <p>${item.price.toFixed(2)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="checkout-total">Total: ${total.toFixed(2)}</p>
-          <button className="place-order-btn">Place Order</button>
-        </>
+        <p>Your cart is empty.</p>
       )}
+
+      <button onClick={handlePlaceOrder} className="place-order-btn">
+        Place Order
+      </button>
     </div>
   );
-}
+};
 
 export default CheckoutPage;

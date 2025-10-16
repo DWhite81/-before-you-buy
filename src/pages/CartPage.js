@@ -1,59 +1,51 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import "./CartPage.css";
+import { useNavigate } from "react-router-dom";
 
-function CartPage({ cartItems, removeFromCart }) {
-  // Calculate total price
+const CartPage = ({ cartItems, removeFromCart }) => {
+  const navigate = useNavigate();
+
   const total = cartItems.reduce((sum, item) => sum + item.price, 0);
 
   return (
     <div className="cart-page">
-      <h2>Your Cart</h2>
+      <h1 className="page-title">Your Cart</h1>
 
       {cartItems.length === 0 ? (
-        <div className="cart-empty">
-          <p>Your cart is empty 🛒</p>
-          <Link to="/">
-            <button className="btn">Go Shopping</button>
-          </Link>
-        </div>
+        <p className="empty-cart">Your cart is empty.</p>
       ) : (
         <>
-          <ul className="cart-list">
+          <div className="cart-grid">
             {cartItems.map((item, index) => (
-              <li key={index} className="cart-item">
-                <img
-                  src={item.image}
-                  alt={item.name || item.brand}
-                  className="cart-img"
-                  onError={(e) => {
-                    e.target.src = "https://picsum.photos/80?random=" + index;
-                  }}
-                />
-                <div className="cart-details">
-                  <h4>{item.name || item.brand}</h4>
-                  {item.style && <p className="cart-style">{item.style}</p>}
-                  <p className="cart-price">${item.price.toFixed(2)}</p>
+              <div key={index} className="cart-card">
+                <img src={item.image} alt={item.name} className="cart-img" />
+                <div className="cart-info">
+                  <h3>{item.name}</h3>
+                  <p>${item.price.toFixed(2)}</p>
+                  <button
+                    className="remove-btn"
+                    onClick={() => removeFromCart(index)}
+                  >
+                    Remove
+                  </button>
                 </div>
-                <button
-                  className="remove-btn"
-                  onClick={() => removeFromCart(index)}
-                >
-                  ❌ Remove
-                </button>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
 
-          <p className="cart-total">Total: ${total.toFixed(2)}</p>
-
-          <Link to="/checkout">
-            <button className="btn checkout-btn">Proceed to Checkout</button>
-          </Link>
+          <div className="cart-summary">
+            <h2>Total: ${total.toFixed(2)}</h2>
+            <button
+              className="checkout-btn"
+              onClick={() => navigate("/checkout")}
+            >
+              Proceed to Checkout
+            </button>
+          </div>
         </>
       )}
     </div>
   );
-}
+};
 
 export default CartPage;

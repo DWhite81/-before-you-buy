@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import CheckoutPage from "./pages/CheckoutPage";
 import CartPage from "./pages/CartPage";
+import OrderComplete from "./pages/OrderComplete";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
 function App() {
   const [cartItems, setCartItems] = useState([]);
 
@@ -16,24 +18,31 @@ function App() {
     setCartItems(updatedCart);
   };
 
+  const clearCart = () => setCartItems([]); // ✅ New function
+
   return (
-    <div>
-      <Navbar cartItems={cartItems} />
-      <Routes>
-        <Route path="/" element={<HomePage addToCart={addToCart} />} />
-        <Route
-          path="/cart"
-          element={
-            <CartPage cartItems={cartItems} removeFromCart={removeFromCart} />
-          }
-        />
-        <Route
-          path="/checkout"
-          element={<CheckoutPage cartItems={cartItems} />}
-        />
-      </Routes>
-      <Footer />
-    </div>
+    <Router>
+      <div>
+        <Navbar cartItems={cartItems} />
+        <Routes>
+          <Route path="/" element={<HomePage addToCart={addToCart} />} />
+          <Route
+            path="/cart"
+            element={
+              <CartPage cartItems={cartItems} removeFromCart={removeFromCart} />
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <CheckoutPage cartItems={cartItems} clearCart={clearCart} />
+            } // ✅ pass down
+          />
+          <Route path="/order-complete" element={<OrderComplete />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

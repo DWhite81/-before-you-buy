@@ -1,0 +1,162 @@
+.order-complete {
+  min-height: 100vh;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 40px;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Order Box */
+.order-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 60px 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* Success Checkmark */
+.checkmark {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 25px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s ease;
+}
+
+.checkmark.animate {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkmark-svg {
+  width: 90px;
+  height: 90px;
+  stroke-width: 2;
+  stroke: #28a745;
+  stroke-miterlimit: 10;
+  box-shadow: inset 0 0 0 #28a745;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+}
+
+.checkmark-circle {
+  fill: none;
+  stroke: #28a745;
+  stroke-width: 3;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-linecap: round;
+  animation: strokeCircle 0.6s ease forwards;
+}
+
+.checkmark-check {
+  stroke: #28a745;
+  stroke-width: 3;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-linecap: round;
+  animation: strokeCheck 0.4s ease forwards 0.6s;
+}
+
+/* Text */
+.order-box h1 {
+  font-size: 2.2rem;
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.order-box p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* Button */
+.back-home {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.back-home:hover {
+  background-color: #0056b3;
+}
+
+/* Animations */
+@keyframes strokeCircle {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes strokeCheck {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .order-box {
+    padding: 40px 20px;
+  }
+
+  .order-box h1 {
+    font-size: 1.8rem;
+  }
+
+  .order-box p {
+    font-size: 1rem;
+  }
+}
+/* 📨 Fading Thank You Message */
+.thankyou-note {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #555;
+  opacity: 0;
+  animation: fadeInText 1.2s ease forwards;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

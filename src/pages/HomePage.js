@@ -6,9 +6,13 @@ function HomePage({ addToCart }) {
   const [search, setSearch] = useState("");
 
   // Filter products by search input
-  const filteredProducts = sampleProducts.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredProducts = sampleProducts.filter((product) => {
+    const query = search.toLowerCase();
+    return (
+      product.name.toLowerCase().includes(query) ||
+      product.category.toLowerCase().includes(query)
+    );
+  });
 
   return (
     <div className="home-page">
@@ -25,7 +29,7 @@ function HomePage({ addToCart }) {
       </div>
 
       {/* Product Grid */}
-      <div className="product-grid">
+      <div className="home-product-grid">
         {filteredProducts.map((product) => (
           <div className="product-card" key={product.id}>
             <div className="image-container">

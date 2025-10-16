@@ -97,18 +97,18 @@ body {
   animation: slideIn 0.3s ease-in-out;
 }
 
-/* 🖼️ Product Grid (Portfolio Gallery) */
-.product-grid {
+🖼️ Product Grid (Portfolio Gallery)
+/* .product-grid {
   display: grid;
   grid-template-columns: repeat(
     auto-fit,
     minmax(280px, 1fr)
   ); /* ✅ Responsive */
-  gap: 30px;
+  /* gap: 30px;
   padding: 40px;
   justify-items: center;
   align-items: start;
-}
+} */ */
 
 .product-card {
   border: 1px solid #ddd;

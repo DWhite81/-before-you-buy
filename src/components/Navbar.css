@@ -1,64 +1,23 @@
 /* 🧭 Navbar (simple + responsive) */
-nav {
-  background-color: #007bff;
-  color: white;
-  padding: 15px 40px;
+/* 🌐 Navbar Styles */
+.navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: Arial, sans-serif;
-  flex-wrap: wrap; /* allows it to wrap on small screens */
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 15px;
-  font-weight: bold;
-  transition: opacity 0.2s ease;
-}
-
-nav a:hover {
-  opacity: 0.8;
-}
-
-.cart-count {
-  background-color: white;
-  color: #007bff;
-  border-radius: 50%;
-  padding: 3px 8px;
-  font-weight: bold;
-}
-
-/* 🔽 Responsive Adjustments */
-@media (max-width: 900px) {
-  nav {
-    flex-direction: column; /* stack vertically */
-    text-align: center;
-    padding: 15px 20px;
-  }
-
-  nav a {
-    display: block;
-    margin: 8px 0;
-  }
-}
-
-/* 🦶 Footer (simple + responsive) */
-footer {
   background-color: #007bff;
   color: white;
-  text-align: center;
-  padding: 20px;
-  margin-top: 60px;
+  padding: 15px 40px;
   font-family: Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  flex-wrap: wrap; /* ✅ allows wrapping on smaller screens */
 }
 
+/* 🏷️ Brand Logo */
 .logo {
-  font-size: 1.4rem;
-  font-weight: bold;
-  text-decoration: none;
   color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.4rem;
   transition: color 0.2s ease;
 }
 
@@ -66,11 +25,14 @@ footer {
   color: #ffe082; /* gold accent */
 }
 
+/* 🛒 Right-side section */
 .nav-right {
   display: flex;
   align-items: center;
+  gap: 20px;
 }
 
+/* 🛍 Cart Icon */
 .cart-link {
   position: relative;
   font-size: 1.5rem;
@@ -94,108 +56,50 @@ footer {
   font-size: 0.8rem;
   font-weight: bold;
 }
-/* 🏠 Home Page Layout */
-.home-page {
-  padding: 40px 20px;
-  background-color: #f9f9f9;
-  font-family: "Inter", Arial, sans-serif;
-  text-align: center;
-}
 
-/* 🏷️ Page Title */
-.page-title {
-  font-size: 2.5rem;
-  color: #222;
-  margin-bottom: 30px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-/* 🧩 Product / Project Grid */
-.product-grid {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 10px;
-}
-
-/* 🖼️ Individual Item Card */
-.product-card {
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  padding: 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-}
-
-.product-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 15px;
-}
-
-/* 🧠 Titles + Descriptions */
-.product-card h3 {
-  font-size: 1.25rem;
-  color: #333;
-  margin-bottom: 10px;
-  font-weight: 600;
-}
-
-.product-card p {
-  color: #666;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-/* 🛒 Add to Cart / View Project Button */
-button {
-  background-color: #007bff;
-  border: none;
+/* 🌙 Dark Mode Toggle Button */
+.dark-toggle {
+  background: none;
+  border: 2px solid white;
   color: white;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 50%;
+  font-size: 1.2rem;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.2s ease;
+  transition: all 0.3s ease;
 }
 
-button:hover {
-  background-color: #0056b3;
-  transform: scale(1.03);
+.dark-toggle:hover {
+  background-color: white;
+  color: #007bff;
 }
 
-/* 📱 Responsive Typography & Spacing */
+/* 📱 Responsive Layout */
 @media (max-width: 900px) {
-  .page-title {
-    font-size: 2rem;
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px 20px;
   }
 
-  .product-card img {
-    height: 180px;
+  .nav-right {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
-@media (max-width: 600px) {
-  .page-title {
-    font-size: 1.6rem;
-  }
+/* 🌑 Dark Mode Styling */
+body.dark .navbar {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+}
 
-  .product-card {
-    padding: 15px;
-  }
+body.dark .logo,
+body.dark .cart-link {
+  color: #f5f5f5;
+}
 
-  button {
-    width: 100%;
-  }
+body.dark .dark-toggle {
+  border-color: #f5f5f5;
+  color: #f5f5f5;
 }
